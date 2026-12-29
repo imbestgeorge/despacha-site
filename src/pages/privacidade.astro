@@ -1,0 +1,99 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Contact from '../components/Contact.astro';
+
+const sections = {
+  responsavel: 'Responsável e contacto',
+  perfil: 'Perfil e documentos',
+  permissoes: 'Permissões do Chrome',
+  sites: 'Sites de emprego',
+  google: 'Conta Google e Gmail',
+  servicos: 'Conta, créditos e pagamentos',
+  website: 'Visitas ao site e apoio',
+  bases: 'Fundamentos do tratamento',
+  transferencias: 'Destinatários e transferências',
+  conservacao: 'Conservação e eliminação',
+  direitos: 'Os seus direitos'
+};
+---
+<Legal privacy sections={sections} title="Política de Privacidade"
+  description="O Despacha guarda o perfil e o CV no seu dispositivo. Ao preencher um formulário, partilha dados com o site escolhido. Ao preparar um email, cria um rascunho na sua conta Gmail.">
+  <Fragment slot="responsavel">
+    <p>Esta política abrange o site, a extensão Despacha para Chrome e o serviço associado à conta. O Despacha é responsável pelo tratamento dos dados que utiliza para prestar estes serviços. Para questões de privacidade, pedidos de acesso ou eliminação da conta, envie um email através de <Contact/>.</p>
+  </Fragment>
+  <Fragment slot="perfil">
+    <p>Pode escolher que dados guardar. Podem incluir nome, contactos, morada, data de nascimento, género, nacionalidade, estado civil, fotografia, formação, idiomas, experiência, interesses, disponibilidade, expectativas salariais, autorização de trabalho, NIF, informações sobre documentação, respostas a perguntas de empresas, ligações, carta de motivação e modelo de email.</p>
+    <p>O CV, o anexo adicional e a fotografia ficam com o perfil em <code>chrome.storage.local</code>, separados por conta Despacha no perfil atual do Chrome. O dispositivo processa a importação do CV e a redução da fotografia. Guardar o perfil não envia estes dados para o servidor do Despacha nem os sincroniza entre dispositivos.</p>
+    <p><strong>Dados sensíveis.</strong> A resposta sobre incapacidade é opcional e pode revelar informação de saúde. Deixe o campo em branco se não quiser que a extensão o guarde e utilize em formulários compatíveis. Evite incluir informação sensível desnecessária nos ficheiros. Pode responder diretamente no portal depois de verificar as condições de tratamento desse portal.</p>
+  </Fragment>
+  <Fragment slot="permissoes">
+    <p>O Chrome apresenta as permissões técnicas de que a extensão precisa. Pode gerir o acesso aos sites nos detalhes do Despacha em «Gerir extensões».</p>
+    <ul>
+      <li><strong>Acesso a sites HTTPS</strong> (<code>https://*/*</code>). As empresas usam domínios e plataformas diferentes. Esta permissão permite ler e alterar páginas HTTPS autorizadas e manter o painel ao mudar de página ou separador na mesma janela. Pode restringi-la a sites específicos. Algumas páginas protegidas pelo Chrome não permitem a extensão.</li>
+      <li><strong>Execução de código</strong> (<code>scripting</code>). Insere na página o código incluído na extensão para mostrar o painel, reconhecer ofertas e campos e preencher dados quando o solicita.</li>
+      <li><strong>Armazenamento</strong> (<code>storage</code>). Mantém o perfil, os ficheiros, a sessão, o estado do painel e comprovativos temporários de ações que ainda precisam de ser contabilizadas.</li>
+      <li><strong>Espaço adicional</strong> (<code>unlimitedStorage</code>). Permite ultrapassar a quota local normal do Chrome para guardar documentos e fotografias de vários perfis. Só tem acesso aos ficheiros que seleciona.</li>
+      <li><strong>Identidade</strong> (<code>identity</code>). Abre o fluxo de autenticação Google e, se preparar um email, o pedido de autorização do Gmail.</li>
+    </ul>
+    <p>A extensão acompanha mudanças de separador e de página para gerir o painel. Enquanto está aberto, analisa localmente o endereço e o conteúdo da página, incluindo títulos, anúncios, contactos visíveis, campos e opções. Minimizar pausa a análise e fechar o painel impede que volte a abrir automaticamente nessa janela. O serviço de créditos não recebe o histórico de navegação, o endereço da vaga nem o conteúdo da página.</p>
+    <p>Consulte a documentação do Chrome sobre <a href="https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions">permissões</a> e <a href="https://developer.chrome.com/docs/extensions/reference/api/storage">armazenamento</a>.</p>
+  </Fragment>
+  <Fragment slot="sites">
+    <p>Quando seleciona <strong>«Preencher Dados»</strong>, a extensão usa o seu perfil para completar campos reconhecidos. Pode carregar o CV, a fotografia, a carta de motivação e outros anexos, adicionar registos e guardar secções ou alterações de perfil. <strong>O site pode ler esses dados e receber ficheiros de imediato, antes de submeter a candidatura.</strong> Verifique o domínio e os documentos antes de iniciar o preenchimento.</p>
+    <p>A extensão ignora palavras-passe e campos de pagamento. Um campo pessoal isolado pode ser reconhecido mesmo fora de uma candidatura. Nesse modo básico, a extensão não anexa ficheiros nem aceita condições. A submissão final da candidatura cabe-lhe a si.</p>
+    <h3>Privacidade, comunicações e gravações automáticas</h3>
+    <p>Em «Dados adicionais» → «Termos e comunicações», a aceitação de termos e privacidade e a receção de ofertas começam desativadas. A primeira opção pode também aceitar comunicações ou outras finalidades agrupadas pelo portal, mesmo com a opção de ofertas desligada. Para escolher individualmente, mantenha a aceitação automática desligada. Desligar uma opção não retira autorizações já dadas.</p>
+    <ul>
+      <li>Na Primark, a aceitação pode incluir futuras oportunidades, SMS e WhatsApp. Na ALDI e na CeX, pode abranger bases de candidatos e contactos futuros. Na Leroy Merlin, pode incluir decisões automatizadas. No SAPO Emprego, pode autorizar o anunciante a tratar os dados da candidatura.</li>
+      <li>No Lidl, a opção de ofertas pode ativar atualizações e a inclusão na bolsa internacional do grupo. Desligada, limita a visibilidade às vagas em causa e desativa atualizações.</li>
+      <li>Na Decathlon, as localizações selecionadas podem originar alertas por email. Na Inditex People, o preenchimento pode ativar o WhatsApp e guardar o perfil. No Indeed, pode guardar uma autorização de trabalho.</li>
+    </ul>
+    <p>Reveja as escolhas em cada site, incluindo preferências já guardadas. O Despacha não decide quem é contratado. Cada portal e empregador define como trata os dados que recebe e como pode alterar ou retirar autorizações.</p>
+  </Fragment>
+  <Fragment slot="google">
+    <h3>Início de sessão</h3>
+    <p>Para identificar a conta e associar o plano, a extensão pede <code>openid</code>, <code>email</code> e <code>profile</code>. O servidor troca o código de autorização com a Google, verifica o identificador e o email confirmado e devolve à extensão o nome, o email e a imagem disponíveis. O email também pode servir para confirmar a elegibilidade para acesso Pro gratuito. A extensão obtém a fotografia junto da Google e guarda os dados de apresentação localmente. A tabela de contas conserva o identificador Google, sem o nome, o email ou a fotografia.</p>
+    <h3>Rascunhos opcionais</h3>
+    <p>Ao escolher «Preparar Email», a extensão pede autorização adicional para a mesma conta. A <a href="https://developers.google.com/workspace/gmail/api/auth/scopes">permissão <code>gmail.compose</code></a> permite gerir rascunhos e enviar emails. <strong>O Despacha só a usa para criar rascunhos.</strong> Não lê a caixa de entrada, não envia mensagens e não sabe se enviou ou descartou um rascunho. Pode preencher formulários sem autorizar o Gmail.</p>
+    <p>O servidor verifica a conta e transmite à extensão um código de acesso temporário, mantido no armazenamento de sessão do Chrome. A extensão envia diretamente para a <a href="https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/create">API do Gmail</a> o destinatário identificado na oferta, o assunto, o texto personalizado e o CV. O servidor do Despacha não recebe o conteúdo do rascunho nem o CV. O Gmail guarda o rascunho e abre-o para revisão. Cada pedido pode criar um novo rascunho.</p>
+    <h3>Utilização limitada de dados Google</h3>
+    <p>A utilização e a transferência de informação recebida das APIs da Google pelo Despacha respeitam a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Utilizador dos Serviços de API da Google</a>, a <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">política das APIs do Google Workspace</a> e a <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">política de dados da Chrome Web Store</a>, incluindo os requisitos de utilização limitada (Limited Use).</p>
+    <p>O Despacha usa estes dados apenas para disponibilizar e manter as funcionalidades descritas. Não vende dados pessoais, não os utiliza para publicidade, avaliação de crédito ou treino de modelos de inteligência artificial e não permite leitura humana de dados Google fora das exceções previstas nessas políticas.</p>
+  </Fragment>
+  <Fragment slot="servicos">
+    <p><strong>Supabase.</strong> O serviço de conta guarda os identificadores Google e Despacha, resumos criptográficos e datas de validade de sessões, plano, referências e datas de pagamentos, e registos das ações. Cada registo indica um identificador, tipo de ação, datas, estado de conclusão e se usa um crédito. Estes dados permitem gerir reservas, evitar cobranças duplicadas e mostrar totais de utilização.</p>
+    <p><strong>Stripe.</strong> Só se optar pelo Pro é que o Despacha inicia o pagamento, associando à compra o número da conta e o produto. O Stripe recolhe diretamente o email de pagamento, dados de faturação e meio de pagamento. O Despacha verifica a confirmação, o valor e a moeda e guarda a referência de pagamento, a conta e a data. Não guarda o número completo do cartão.</p>
+  </Fragment>
+  <Fragment slot="website">
+    <p>A Vercel aloja este site. Para entregar páginas, diagnosticar erros e prevenir abusos, a infraestrutura de alojamento e da API pode tratar dados técnicos como endereço IP, data, hora, caminho pedido, tipo de navegador e estado da resposta. O site não instala cookies de publicidade nem usa ferramentas de análise de visitantes. A demonstração usa apenas dados fictícios e não se liga à conta Despacha ou ao Gmail.</p>
+    <p>Se nos contactar, usamos o seu endereço, mensagem e eventuais anexos para responder. Nunca envie palavras-passe, códigos de acesso, dados completos de cartão ou uma cópia do CV para solicitar apoio.</p>
+  </Fragment>
+  <Fragment slot="bases">
+    <p>Ao abrigo do <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=pt">Regulamento Geral sobre a Proteção de Dados</a> (RGPD), os fundamentos dependem da finalidade.</p>
+    <ul>
+      <li><strong>Execução do contrato ou diligências a seu pedido.</strong> Disponibilizar a conta, as funcionalidades solicitadas, o plano, os pagamentos e o apoio necessário. Sem uma identidade Google verificada não é possível disponibilizar a conta e os seus créditos.</li>
+      <li><strong>Consentimento.</strong> O acesso opcional ao Gmail depende da sua autorização, que pode retirar. Dados de saúde exigem uma condição específica do artigo 9.º do RGPD, como consentimento explícito quando aplicável. A autorização de acesso a sites não constitui esse consentimento.</li>
+      <li><strong>Interesses legítimos.</strong> Assegurar o funcionamento e a segurança dos serviços, responder a contactos gerais, evitar fraude e defender direitos, ponderando o impacto na sua privacidade.</li>
+      <li><strong>Obrigações legais.</strong> Cumprir deveres fiscais, contabilísticos e pedidos vinculativos de autoridades competentes.</li>
+    </ul>
+  </Fragment>
+  <Fragment slot="transferencias">
+    <p>Além dos sites escolhidos, intervêm os prestadores necessários a cada operação. Consulte as condições da <a href="https://policies.google.com/privacy?hl=pt-PT">Google</a>, do <a href="https://supabase.com/legal/dpa">Supabase</a>, do <a href="https://stripe.com/pt-pt/privacy">Stripe</a> e da <a href="https://vercel.com/legal/dpa">Vercel</a>. Podemos ainda comunicar informação quando a lei o exigir.</p>
+    <p>Os prestadores e respetivos subcontratantes podem tratar dados fora do Espaço Económico Europeu. Consoante o destino e o prestador, as transferências podem assentar numa decisão de adequação da Comissão Europeia ou em garantias como cláusulas contratuais-tipo e medidas complementares. Pode pedir informação sobre o destino e cópia das garantias aplicáveis através do contacto acima.</p>
+  </Fragment>
+  <Fragment slot="conservacao">
+    <ul>
+      <li><strong>Neste dispositivo.</strong> Pode editar ou remover informação no perfil e voltar a guardá-lo. Terminar sessão mantém o perfil e os documentos. Desinstalar a extensão elimina o armazenamento local do Despacha nesse perfil do Chrome, incluindo perfis de outras contas aí guardados. Guarde antes uma cópia dos originais.</li>
+      <li><strong>Sessões.</strong> A sessão Despacha tem uma validade de 30 dias, salvo se terminar antes. A extensão limpa as credenciais e os dados de apresentação ao terminar a sessão ou detetar que deixou de ser válida. O serviço limpa as sessões expiradas em inícios de sessão posteriores.</li>
+      <li><strong>Google.</strong> O acesso temporário ao Gmail expira. Ao sair, a extensão tenta revogar a autorização em memória. Pode removê-la nas <a href="https://myaccount.google.com/connections">ligações da sua Conta Google</a>. Sair do Despacha não termina a sessão Google. Elimine os rascunhos diretamente no Gmail.</li>
+      <li><strong>Conta e utilização.</strong> As reservas pendentes expiram após dez minutos. Conservamos os registos concluídos e o plano enquanto a conta existir, para manter o saldo, os totais e o acesso Pro. Os comprovativos de pagamento podem ter de ser conservados pelos prazos legais fiscais, contabilísticos ou de defesa de direitos.</li>
+      <li><strong>Apoio e registos técnicos.</strong> A conservação depende do tempo necessário para resolver o pedido ou incidente e de obrigações legais. Cópias de segurança e arquivos anteriores à migração do serviço, incluindo uma cópia histórica no <a href="https://neon.com/privacy-policy">Neon</a>, podem conter registos antigos até à respetiva eliminação.</li>
+    </ul>
+    <p><strong>Para eliminar a conta no servidor</strong>, envie um email através de <Contact subject="Eliminar conta Despacha"/> a partir do endereço associado à conta. Podemos pedir confirmação da identidade. Desinstalar a extensão, retirar o acesso Google e eliminar a conta são operações distintas. Para apagar dados já recebidos por empregadores ou portais, contacte-os diretamente.</p>
+  </Fragment>
+  <Fragment slot="direitos">
+    <p>Pode pedir acesso, retificação, apagamento, limitação do tratamento ou portabilidade dos seus dados, nos casos previstos na lei. Pode opor-se a tratamentos baseados em interesses legítimos e retirar o consentimento a qualquer momento, sem afetar a licitude do tratamento anterior.</p>
+    <p>Envie o seu pedido através de <Contact/>. Em regra, respondemos no prazo de um mês. Pode apresentar reclamação à <a href="https://www.cnpd.pt/cidadaos/participacoes/">Comissão Nacional de Proteção de Dados</a> ou à autoridade competente no seu país.</p>
+    <p>Publicaremos as alterações nesta página, com indicação da data. Se uma mudança exigir nova informação ou autorização, comunicá-la-emos antes de aplicar o novo tratamento.</p>
+  </Fragment>
+</Legal>

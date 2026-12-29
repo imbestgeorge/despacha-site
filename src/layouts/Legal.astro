@@ -1,0 +1,45 @@
+---
+import {ArrowLeft, ArrowUp, ArrowRight} from '@lucide/astro';
+import Site from './Site.astro';
+import {updated} from '../site';
+import '../styles/legal.css';
+
+interface Props {
+  title: string;
+  description: string;
+  sections: Record<string,string>;
+  privacy?: boolean;
+}
+const {title, description, sections, privacy} = Astro.props;
+const entries = Object.entries(sections);
+---
+<Site title={title+' — Despacha'} description={description}>
+  <article class="legal wrap">
+    <header>
+      <a href="/" class="back"><ArrowLeft size={17}/> Página inicial</a>
+      <h1>{title}</h1>
+      <p>Última atualização em <time datetime="2026-12-29">{updated}</time></p>
+    </header>
+    <div class="legal-body">
+      <nav aria-label="Nesta página">
+        <h2>Nesta página</h2>
+        <ol>
+          {entries.map(([key,label]) => <li><a href={'#'+key}>{label}</a></li>)}
+        </ol>
+      </nav>
+      <div class="copy">
+        <p class="lead">{description}</p>
+        {entries.map(([key, label],i) =>
+          <section id={key}>
+            <h2><span>{String(i+1).padStart(2,'0')}</span>{label}</h2>
+            <slot name={key}/>
+          </section>)}
+        <div class="legal-links">
+          {privacy ? <a href="/termos/">Termos de Serviço <ArrowRight size={17}/></a> :
+            <a href="/privacidade/">Política de Privacidade <ArrowRight size={17}/></a>}
+          <a href="#conteudo">Topo <ArrowUp size={16}/></a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Site>

@@ -1,0 +1,15 @@
+---
+import {storeReady, storeUrl} from '../site';
+const {compact = false} = Astro.props;
+---
+<a class:list={['button', 'install', compact ? 'compact' : 'primary']} href={storeUrl} target="_blank" rel="noopener noreferrer"
+  title={storeReady ? 'Abrir o Despacha na Chrome Web Store' : 'Procurar o Despacha na Chrome Web Store'}>
+  <svg width="23" height="23" viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="16" r="15.9" fill="#fff"/>
+    <path d="M2.8 8.4A15.25 15.25 0 0 1 29.9 9.7H16a6.3 6.3 0 0 0-5.46 9.45Z" fill="#ed4335"/>
+    <path d="M2.8 8.4 10.54 21.8A6.3 6.3 0 0 0 21.46 15.5l-8.8 15.35A15.25 15.25 0 0 1 2.8 8.4" fill="#34a853"/>
+    <path d="M16 9.7h13.9A15.25 15.25 0 0 1 12.66 30.85l7.8-13.55A6.3 6.3 0 0 0 16 9.7" fill="#fbbc04"/>
+    <circle cx="16" cy="16" r="6.9" fill="#fff"/><circle cx="16" cy="16" r="5.45" fill="#2684f8"/>
+  </svg>
+  Adicionar ao Chrome
+</a>

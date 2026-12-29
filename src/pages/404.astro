@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import { ArrowLeft } from '@lucide/astro';
+---
+<Site title="Página não encontrada — Despacha" description="Esta página não foi encontrada." noindex>
+  <section class="wrap">
+    <p>404</p>
+    <h1>Página não encontrada</h1>
+    <a class="button primary" href="/"><ArrowLeft size={18}/> Voltar ao início</a>
+  </section>
+</Site>
+<style>
+  section { min-height: 65dvh; display: grid; place-content: center; justify-items:center; text-align: center; background: radial-gradient(ellipse,#163a8a4a,transparent 65%) }
+  p { color: var(--link); font-size: 24px }
+  h1 { font-size: clamp(32px,5vw,68px); letter-spacing: -.05em; margin: 20px 0 36px }
+</style>

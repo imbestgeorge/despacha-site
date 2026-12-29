@@ -1,0 +1,294 @@
+---
+import {
+  ArrowLeft, ArrowRight, Check, ChevronDown, EllipsisVertical, FilePenLine, FileText,
+  LockKeyhole, Mail, Minus, Paperclip, Puzzle, RotateCw, Star, UserRound, X, Zap
+} from '@lucide/astro';
+
+const fields = [
+  ['Nome próprio', 'Sofia'], ['Apelido', 'Mendes'],
+  ['Email', 's.mendes@example.com'], ['Telemóvel', '+351 9•• ••• •••'],
+  ['Cidade', 'Lisboa'], ['País', 'Portugal']
+];
+---
+<section id="demonstracao" class="demo" aria-label="Demonstração interativa do Despacha" data-mode="form">
+  <div class="browser">
+    <div class="bar" aria-hidden="true">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <ArrowLeft/><ArrowRight/><RotateCw/>
+      <div class="location"><LockKeyhole/><span id="host">jobs.smartrecruiters.com</span><Star/></div>
+      <img src="/assets/mark.svg" width="22" height="22" alt="" />
+      <Puzzle/><EllipsisVertical/>
+    </div>
+    <div class="window">
+      <div class="sheet" id="application">
+        <h3><UserRound/> Dados pessoais</h3>
+        <dl class="input-grid">
+          {fields.map(([name, value], i) => <div class="sample" style={`--order:${i}`}>
+            <dt>{name}</dt>
+            <dd><span>{value}</span>{i===5 ? <ChevronDown size={16}/> : <Check class="tick" size={16} stroke-width="3"/>}</dd>
+          </div>)}
+          <div class="sample attachment" style="--order:6">
+            <dt>Currículo</dt>
+            <dd><FileText size={17}/><span>Sofia_Mendes_CV.pdf</span><Check class="tick" size={16} stroke-width="3"/></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="sheet" id="draft" hidden>
+        <h3><Mail/> Rascunho no Gmail</h3>
+        <div class="mail-message">
+          <p>Para <span>recrutamento@example.com</span></p>
+          <p>Candidatura - Assistente de Loja</p>
+          <div>Olá,<br/><br/>Venho por este meio apresentar a minha candidatura à vaga de Assistente de Loja.<br/><br/>Envio em anexo o meu currículo e fico à disposição para uma entrevista.<br/><br/>Com os melhores cumprimentos,<br/>Sofia Mendes</div>
+          <span class="file"><Paperclip size={15}/> Sofia_Mendes_CV.pdf</span>
+        </div>
+      </div>
+      <div class="widget">
+        <div class="widget-bar" aria-hidden="true"><Minus size={17}/><X size={17}/></div>
+        <div class="widget-main">
+          <div class="widget-logo">
+            <div class="orbit"></div><div class="orbit"></div><div class="orbit"></div>
+            <img src="/assets/despacha.png" alt="Despacha" width="208" height="40"/>
+          </div>
+          <button type="button" class="run" aria-describedby="hint">
+            <FilePenLine size={19} class="pen" /><Mail class="mail" size={19} />
+            <span aria-live="polite">Preencher Dados</span>
+            <svg class="cursor" viewBox="0 0 32 36" fill="#121624" aria-hidden="true">
+              <path d="M4 3l23 18-11 1 7 11-5 2-6-11-8 7Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="logos" aria-hidden="true">
+            {['06-zara','07-lidl','08-worten','09-burger-king','10-primark'].map(brand =>
+              <img src={'/brands/'+brand+'.png'} alt="" />)}
+          </div>
+        </div>
+        <div class="widget-nav">
+          <button type="button" data-tab="form" aria-pressed="true"><FilePenLine size={17}/> Formulário</button>
+          <button type="button" data-tab="mail" aria-pressed="false"><Mail size={17}/> Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="hint"><Zap size={15}/> <span>Experimente com dados fictícios. Nenhuma candidatura será enviada.</span></p>
+</section>
+<script>
+  const demo = document.querySelector<HTMLElement>('.demo')!;
+  const run = demo.querySelector<HTMLButtonElement>('.run')!;
+  const label = run.querySelector('span')!;
+  const application = document.getElementById('application')!;
+  const draft = document.getElementById('draft')!;
+  const host = document.getElementById('host')!;
+  const tabs = demo.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let resultTimer: number;
+  let resetTimer: number;
+  function show(mode: string, play: boolean) {
+    window.clearTimeout(resultTimer);
+    window.clearTimeout(resetTimer);
+    const email = mode === 'mail';
+    demo.dataset.mode = mode;
+    host.textContent = email ? 'mail.google.com' : 'jobs.smartrecruiters.com';
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(mode === tab.dataset.tab)));
+    application.hidden = email;
+    draft.hidden = !email;
+    const action = email ? 'Preparar Email' : 'Preencher Dados';
+    const finish = () => {
+      demo.classList.remove('playing');
+      run.removeAttribute('aria-busy');
+      label.textContent = action;
+    };
+    finish();
+    if (!play) return;
+    // Force a new animation when replaying the same example.
+    void demo.offsetWidth;
+    demo.classList.add('playing');
+    label.textContent = email ? 'A preparar email…' : 'A preencher…';
+    run.setAttribute('aria-busy','true');
+    resultTimer = window.setTimeout(() => {
+      label.textContent = email ? 'Rascunho criado!' : 'Dados preenchidos!';
+      run.removeAttribute('aria-busy');
+      resetTimer = window.setTimeout(finish, 2000);
+    }, motion.matches ? 50 : email ? 1450 : 2100);
+  }
+  run.addEventListener('click', () => show(demo.dataset.mode!, true));
+  tabs.forEach(tab => tab.addEventListener('click', () => show(tab.dataset.tab!, true)));
+  document.getElementById('watch')!.addEventListener('click', event => {
+    event.preventDefault();
+    demo.scrollIntoView({block:'center'});
+    show('form', true);
+    run.focus({preventScroll:true});
+  });
+</script>
+<style>
+  .demo { width: min(940px, 80%); margin: 0 auto; position: relative; scroll-margin-top: 40px }
+  .browser {
+    position: relative;
+    text-align: left;
+    border-radius: 22px;
+    background: linear-gradient(115deg,#181d2b,#10131d 58%,#121621);
+    box-shadow: inset 0 1px 0 #ffffff31, 0 0 0 6px #7f9dda20, 0 0 0 7px #bfd2ff35, 0 32px 90px #0007;
+    border: 1px solid #ffffff36;
+  }
+  .bar, .location, .lights, .sample dd, h3, .logos, #hint, .widget-bar, .widget-nav, .widget-nav button, .run, .file {
+    display: flex;
+    align-items: center;
+  }
+  .bar {
+    height: 57px;
+    border-radius: 21px 21px 0 0;
+    border-bottom: 1px solid #ffffff12;
+    background: linear-gradient(180deg,#ffffff06,#ffffff02);
+    color: #a7aec1;
+    gap: 18px;
+    padding: 0 18px 0 22px;
+  }
+  .lights { gap: 7px; margin-right: 10px }
+  .lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff635c }
+  .lights i:nth-child(2) { background: #ffbd46 }
+  .lights i:last-child { background: #35c956 }
+  .bar :global(svg) { width: 17px; height: 17px }
+  .location {
+    flex: 1;
+    background: #080b1399;
+    box-shadow: inset 0 0 0 1px #ffffff08;
+    gap: 10px;
+    border-radius: 22px;
+    font-size: 13px;
+    min-height: 33px;
+    padding: 0 15px;
+    letter-spacing: -.01em;
+    color: #c1c6d4;
+  }
+  .location :global(svg:first-child) { width: 13px }
+  .location :global(svg:last-child) { margin-left: auto; width: 15px }
+  .window { position: relative; min-height: 470px }
+  .sheet { width: 61%; padding: 38px 0 42px 45px }
+  h3 { gap: 11px; font-size: 23px; font-weight: 630; letter-spacing: -.045em; margin-bottom: 26px }
+  h3 :global(svg) { color: #82adff; stroke-width: 1.8 }
+  .input-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 17px }
+  .sample dt { font-size: 13px; font-weight: 500; color: #c2c8d7; margin: 0 0 8px; letter-spacing: -.012em }
+  .sample dd {
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: -.01em;
+    padding: 0 13px;
+    gap: 7px;
+    height: 44px;
+    border-radius: 9px;
+    border: 1px solid #ffffff21;
+    background: #ffffff09;
+  }
+  dd :global(svg:last-child) { margin-left: auto; color: #9aa8be }
+  dd :global(.tick) { background: #43d5a322; color: #4bddab !important; border-radius: 50%; padding: 2px }
+  .attachment { grid-column: span 2 }
+  .attachment dd { color: #abcbff }
+  .mail-message { font-size: 14px; color: #dde4ef; line-height: 1.45 }
+  .mail-message p { padding: 0 0 13px; margin-bottom: 13px; font-weight: 540; border-bottom: 1px solid var(--line) }
+  .mail-message p span { font-weight: 420; margin-left: 8px; color: var(--link) }
+  .file { margin-top: 16px; width: fit-content; padding: 9px 14px; background: #326fee21; color: #b6d2ff; gap: 9px; border-radius: 6px }
+  .widget {
+    position: absolute;
+    top: 28px;
+    right: -4%;
+    width: 37%;
+    background: #0c0e14;
+    border-radius: 22px;
+    border: 1px solid #ffffff38;
+    box-shadow: 0 18px 60px #000b, 0 0 25px #397aff17, inset 0 1px #ffffff0f;
+    overflow: hidden;
+  }
+  .widget-bar { justify-content: flex-end; gap: 16px; color: #b2b9cb; height: 43px; padding: 0 17px; background: linear-gradient(100deg,#1d2230,#171a23); border-bottom: 1px solid var(--line) }
+  .widget-main { padding: 0 21px }
+  .widget-logo {
+    display: grid;
+    place-items: center;
+    height: 125px;
+    margin-inline: -21px;
+    position: relative;
+    background: radial-gradient(ellipse at 50% -25%,#26478996,transparent 71%);
+    overflow: hidden;
+  }
+  .widget-logo:before { content:""; position:absolute; inset:0; background-image:radial-gradient(#91baff55 .7px,transparent 1px); background-size:15px 15px; mask-image:linear-gradient(90deg,black,transparent 35%,transparent 65%,black); opacity:.72 }
+  .orbit { position:absolute; height: 95px; width: 460px; border: 1px solid #699aff28; border-radius: 50%; transform: rotate(-15deg) }
+  .orbit:nth-child(2) { height: 119px; opacity: .7 }
+  .orbit:nth-child(3) { height: 145px; opacity: .4 }
+  .orbit:first-child:before, .orbit:first-child:after { content:''; position:absolute; top:10px; left:82px; height:4px; width:4px; border-radius: 50%; background: #99c4ff; box-shadow: 0 0 8px 2px #4c87ff99 }
+  .orbit:first-child:after { inset:auto 82px 10px auto }
+  .widget-logo img { width: 65%; position: relative }
+  .run {
+    width: 100%; gap: 9px; justify-content: center;
+    position: relative; border-radius: 99px; height: 50px;
+    color: white; font-size: 16px; font-weight: 680; letter-spacing: -.02em;
+    background: linear-gradient(180deg,#5187ff,#3062eb);
+    box-shadow:inset 0 1px 0 #ffffff55,0 6px 26px #1358ff29;
+  }
+  .run:hover { filter: brightness(1.13) }
+  .cursor { position: absolute; width: 29px; right: 12%; bottom: -14px; transform: rotate(-9deg); filter: drop-shadow(0 3px 4px #0009); pointer-events: none }
+  .widget:hover .cursor, .widget:focus-within .cursor, .playing .cursor { opacity: 0 }
+  [data-mode=mail] .run { background: linear-gradient(#16af79,#068558) }
+  [data-mode=mail] .run :global(.pen), [data-mode=form] .run :global(.mail) { display:none }
+  .logos { justify-content: space-around; gap: 6%; margin: 2px -24px; height: 75px; mask-image: linear-gradient(90deg,transparent,black 12%,black 88%,transparent) }
+  .logos img { max-width: 21%; height: auto; max-height: 26px; object-fit: contain }
+  .logos img:first-child { width: 16%; filter: invert(1) }
+  .widget-nav { justify-content: center; padding: 15px 10px; gap: 6px; background: #ffffff08; border-top: 1px solid var(--line) }
+  .widget-nav button { gap: 8px; font-size: 14px; font-weight: 550; padding: 12px 18px; border-radius: 25px; color: #bac0d1 }
+  .widget-nav button:hover { color: #fff }
+  .widget-nav [aria-pressed=true] { color: white; background: linear-gradient(150deg,#32476e,#252938); box-shadow: inset 0 0 0 1px #8dbaff3b }
+  #hint { justify-content: center; position: relative; margin: 30px 0 0; gap: 9px; color: #9ca8c2; font-size: 13px; line-height: 1.5 }
+  #hint :global(svg) { color: #87baff }
+  .playing dd > * { animation: fill .34s cubic-bezier(.2,.8,.2,1) calc(.4s + var(--order) * .23s) backwards }
+  .playing dd { animation: ring .52s ease calc(.3s + var(--order) * .23s) }
+  .playing .mail-message > * { animation: fill .45s ease-out .36s backwards }
+  .playing .mail-message div { animation-delay: .7s }
+  .playing .file { animation-delay: 1s }
+  @keyframes ring { 50% { border-color:#518bff; box-shadow:0 0 0 3px #4487ff26 } }
+  @keyframes fill { from { opacity: 0; transform: translateY(3px) } }
+  @media(min-width: 761px) and (max-height: 835px) {
+    .widget { top: 20px }
+    .widget-logo { height: 108px }
+    .widget-bar { height: 40px }
+  }
+  @media(max-width: 1100px) {
+    .demo { width: 86% }
+    .sheet { padding-left: 28px }
+    .input-grid { gap: 20px 12px }
+    .sample dd { font-size: 13px; padding-inline: 8px }
+    .widget { width: 38% }
+    .widget-nav button { padding: 10px 13px }
+  }
+  @media(max-width: 970px) {
+    .sample:nth-child(3), .sample:nth-child(4) { grid-column:span 2 }
+    .sample:nth-child(5), .sample:nth-child(6) { display: none }
+    .widget { width: 42% }
+    .sheet { width: 58% }
+  }
+  @media(max-width: 760px) {
+    .demo { width: min(88%,510px) }
+    .browser { border-radius: 16px }
+    .bar { height: 44px; padding: 0 12px; gap: 10px; border-radius: 15px 15px 0 0 }
+    .lights { gap: 5px; margin: 0 }
+    .lights i { width: 8px; height: 8px }
+    .location { padding: 0 11px; font-size: 11px; min-height: 27px; gap: 6px }
+    .bar > :global(svg) { display: none }
+    .window { padding: 0 5% 5%; min-height: 0; display: flex; flex-direction: column }
+    .sheet { width: 100%; padding: 24px 0 }
+    .input-grid { gap: 12px }
+    .sample:nth-child(4) { display: none }
+    h3 { font-size: 18px; margin-bottom: 16px }
+    h3 :global(svg) { width: 19px }
+    .sample dt { font-size: 12px; margin-bottom: 5px }
+    .sample dd { height: 38px }
+    .widget { width: 100%; position: relative; top: auto; right: auto; border-radius: 15px }
+    .widget-main { padding: 0 16px 16px }
+    .widget-logo { height: 80px }
+    .widget-logo img { max-width: 164px }
+    .widget-nav { padding: 9px 4px }
+    .widget-bar, .logos { display: none }
+    .run { font-size: 14px; height: 44px }
+    .widget-nav button { font-size: 13px }
+    .widget-nav button :global(svg) { width: 15px }
+    #hint { font-size: 12px; text-align: center; max-width: 280px; margin: 24px auto 0 }
+    #hint :global(svg) { display: none }
+    .mail-message { font-size: 13px }
+    .mail-message div { max-height: 116px; overflow-y: auto }
+  }
+</style>

@@ -1,0 +1,47 @@
+# Dependencies, builds and hosting state
+node_modules/
+dist/
+.astro/
+.vercel/
+.cache/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Local settings and credentials
+.env*
+!/.env.example
+*.local
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+client_secret*.json
+secrets/
+*.sqlite*
+*.db
+*.sql
+*.dump
+
+# Generated previews, packages and logs
+artifacts/
+*.zip
+*.crx
+*.tar.gz
+*.tgz
+*.log
+*.tsbuildinfo
+
+# OS and editor files
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,0 +1,13 @@
+---
+import { contact } from '../site';
+
+interface Props {
+  subject?: string;
+}
+
+const { subject } = Astro.props;
+const query = subject ? '?subject=' + encodeURIComponent(subject) : '';
+---
+{contact
+  ? <a href={'mailto:' + contact + query}>{contact}</a>
+  : <strong>«Contacte-nos» no painel da extensão Despacha</strong>}

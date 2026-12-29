@@ -1,0 +1,91 @@
+<div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
+<style>
+  .sky {
+    pointer-events: none;
+    position: absolute;
+    inset: -94px 0 auto;
+    height: calc(100% + 180px);
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 50% 95%, #1942955c, transparent 57%),
+      radial-gradient(ellipse at 53% 0%, #14285a36, transparent 66%);
+    mask-image: linear-gradient(black 80%, transparent 100%);
+  }
+  canvas { width: 100%; height: 100%; display: block }
+</style>
+<script>
+  // Draw at the final display size. The light trails are static, with no animation loop.
+  const canvas = document.querySelector<HTMLCanvasElement>('#sky')!;
+  const ctx = canvas.getContext('2d')!;
+  function paint() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    let seed = 338;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const noise = () => random() + random() + random() - 1.5;
+    ctx.globalCompositeOperation = 'lighter';
+    function glow(x: number, y: number, rx: number, ry: number, color: string) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(rx, ry);
+      const gradient = ctx.createRadialGradient(0,0,0,0,0,1);
+      gradient.addColorStop(0, color);
+      gradient.addColorStop(1, 'transparent');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }
+    const mobile = w < 700;
+    for (let i=0; i<w*h/1150; i++) {
+      const x = random() * w, y = h * random(), r = random() ** 3;
+      ctx.fillStyle = `rgba(140,184,255,${(0.1 + random() * .55) * Math.min(1, y/160)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, .28 + r * .8, 0, 2 * Math.PI);
+      ctx.fill();
+      if (r > .94) glow(x, y, 4, 4, '#256dff44');
+    }
+    for (const right of [false, true]) {
+      ctx.save();
+      if (right) { ctx.translate(w,0); ctx.scale(-1,1) }
+      const top = mobile ? .65 : right ? .40 : .49;
+      const span = w * (mobile ? .6 : .52);
+      const height = h * (1 - top);
+      const start = h * top;
+      glow(span * .3, start + height * .38, span * .9, height * .86,'#08298250');
+      glow(span * .52, h * .90, span, height * .66, '#0f3db375');
+      ctx.translate(0,start);
+      const curve = (offset: number, twist: number) => {
+        ctx.beginPath();
+        ctx.moveTo(-span*.1, height*(.04+offset));
+        ctx.bezierCurveTo(span*.32, height*((right ? .46 : .16)+twist+offset*.32),
+          span*.27, height*(.97-twist+offset*.09), span, height*(1.05-offset*.38));
+      };
+      // A soft glow under the finer individual strands of light.
+      for (let j = 0; j < 52; j++) {
+        const t = j/52;
+        ctx.strokeStyle = `rgba(9,65,255,${.019 + t*t*.042})`;
+        ctx.lineWidth = height * (.002 + .58*(1-t)**3);
+        curve(noise()*.06,noise()*.05);
+        ctx.stroke();
+      }
+      for (let j=0; j<165; j++) {
+        const offset = noise()*(j < 95 ? .43 : .065);
+        const twist = noise()*.32;
+        const gradient = ctx.createLinearGradient(0,0,span,0);
+        const alpha = .06 + random()**3*.47;
+        gradient.addColorStop(0, `rgba(46,102,255,${alpha*.56})`);
+        gradient.addColorStop(.14+random()*.23, `rgba(67,158,255,${alpha})`);
+        gradient.addColorStop(.82, 'transparent');
+        ctx.lineWidth = .26 + random()**3 * 1.1;
+        ctx.strokeStyle = gradient;
+        curve(offset,twist);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  new ResizeObserver(paint).observe(canvas);
+</script>

@@ -1,0 +1,85 @@
+---
+import { Menu, X, ArrowUpRight } from '@lucide/astro';
+import Install from '../components/Install.astro';
+import { contactUrl } from '../site';
+import '@fontsource-variable/inter/index.css';
+import '../styles/global.css';
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ['Como funciona', '/#como-funciona'],
+  ['Planos', '/#planos'],
+  ['Perguntas frequentes', '/#perguntas'],
+];
+---
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#06080f" />
+    <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+    <link rel="apple-touch-icon" href="/assets/icon128.png" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:site_name" content="Despacha" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={Astro.site ? new URL('/assets/share.png', Astro.site) : '/assets/share.png'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+    <header class="topbar wrap">
+      <a href="/" class="home-link" aria-label="Despacha, página inicial">
+        <img src="/assets/despacha.png" alt="Despacha" width="158" height="30" />
+      </a>
+      <nav id="navigation" aria-label="Menu principal">
+        {links.map(([label, url]) => <a href={url}>{label}</a>)}
+      </nav>
+      <Install compact />
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Menu" aria-controls="navigation">
+        <Menu size={23}/><X size={23}/>
+      </button>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer class="footer wrap">
+      <a href="/" class="home-link" aria-label="Despacha, página inicial">
+        <img src="/assets/despacha.png" alt="Despacha" width="130" height="25" />
+      </a>
+      <nav aria-label="Rodapé">
+        <a href="/privacidade/">Política de Privacidade</a>
+        <a href="/termos/">Termos de Serviço</a>
+        <a href={contactUrl}>Contacto <ArrowUpRight size={15}/></a>
+      </nav>
+      <small>© {new Date().getFullYear()} Despacha</small>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+      menu.addEventListener('click', () => {
+        const opening = menu.getAttribute('aria-expanded') !== 'true';
+        menu.setAttribute('aria-expanded', String(opening));
+        if (opening) document.querySelector<HTMLElement>('#navigation a')?.focus({preventScroll: true});
+      });
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target as Node)) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          menu.focus();
+        }
+      });
+      document.querySelector('.topbar')!.addEventListener('focusout', event => {
+        if (!document.querySelector('.topbar')!.contains((event as FocusEvent).relatedTarget as Node)) closeMenu();
+      });
+    </script>
+  </body>
+</html>

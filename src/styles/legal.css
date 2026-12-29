@@ -1,0 +1,49 @@
+body { background: radial-gradient(ellipse 75% 540px at 56% -65px,#152b557d,transparent 90%) }
+.legal { max-width: 1050px }
+.legal header { padding: 66px 0 46px; border-bottom: 1px solid var(--line) }
+.legal .back, .legal-links a { display: inline-flex; gap: 8px; align-items: center; color: var(--link); font-size: 15px; font-weight: 500 }
+.legal h1 { font-size: clamp(42px,5.3vw,72px); letter-spacing: -.061em; line-height: 1.06; margin: 28px 0 22px; font-weight: 680 }
+.legal header p { color: var(--muted); font-size: 14px }
+.legal-body { display: grid; grid-template-columns: minmax(202px, 26%) 1fr; gap: 6%; align-items: start; padding: 50px 0 90px }
+.legal nav { position: sticky; top: 40px; font-size: 14px; max-height: calc(100dvh - 60px); overflow-y: auto }
+.legal nav h2 { font-size: 17px; font-weight: 600; letter-spacing: -.03em }
+.legal nav ol { list-style: none; display: grid; padding: 0; gap: 15px; margin: 22px 0 }
+.legal nav a { white-space: normal; color: var(--muted); line-height: 1.4 }
+.legal nav a:hover, .legal .back:hover { color: white }
+.copy { min-width: 0; font-size: 16px; letter-spacing: -.01em; line-height: 1.78; color: #b6bed0; overflow-wrap: anywhere }
+.legal .lead { font-size: 20px; letter-spacing: -.024em; line-height: 1.6; color: #e6ecfb }
+.legal section { scroll-margin-top: 40px; margin-top: 48px }
+.legal section h2 { display: flex; gap: 14px; align-items: baseline; color: #fafbff; font-size: clamp(23px,2.4vw,28px); letter-spacing: -.04em; font-weight: 620; line-height: 1.25; margin-bottom: 16px }
+.legal section h2 span { color: #77a6ff; font-size: 16px; letter-spacing: -.02em }
+.legal section:target h2 span { text-decoration: underline; text-underline-offset: 6px }
+.legal section h3 { margin: 25px 0 10px; font-weight: 600; font-size: 18px; letter-spacing: -.022em; color: #ebf1ff }
+.copy section :is(p,ul) + :is(p,ul) { margin-top: 15px }
+.copy section strong { color: #e2e8fa; font-weight: 590 }
+.copy ul { padding-left: 1.2em }
+.copy li { padding-left: .35em }
+.copy li::marker { color: #7caaff }
+.copy li + li { margin-top: 10px }
+.copy a { color: var(--link); text-decoration: underline; text-decoration-color: #8dbaff68; text-underline-offset: 3px }
+.copy a:hover { color: white }
+.copy code { font-size: .88em; color: #c5dcff; background: #699af519; border-radius: 5px; padding: .18em .34em }
+.legal-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 50px; border-top: 1px solid var(--line); padding-top: 28px }
+.legal-links a { text-decoration: none }
+@media (max-width: 790px) {
+  .legal { width: 88% }
+  .legal header { padding: 40px 0 32px }
+  .legal-body { display: block; padding: 30px 0 68px }
+  .legal nav { position: static; max-height: none; margin-bottom: 32px; border-bottom: 1px solid var(--line) }
+  .legal nav ol { gap: 13px 20px; grid-template-columns: 1fr 1fr; margin: 18px 0 28px }
+  .legal .lead { font-size: 18px }
+  .copy { line-height: 1.69 }
+  .legal section { margin-top: 38px }
+}
+@media print {
+  .topbar,.footer,.legal nav,.back,.legal-links { display: none !important }
+  :root, body { background: white }
+  .legal * { color: black !important }
+  .legal, .legal-body { width: 100%; padding: 0; display: block }
+  .copy { font-size: 11pt }
+  .legal header { padding-top: 0 }
+  .legal h2, .legal h3 { break-after: avoid }
+}

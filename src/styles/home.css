@@ -1,0 +1,124 @@
+.showcase { position: relative; overflow: clip; margin-top: -94px; padding-top: 94px; padding-bottom: 12px; isolation: isolate; text-align: center }
+.intro { position: relative; padding: 60px 0 74px }
+.intro h1 {
+  font-size: clamp(56px, 6.35vw, 94px);
+  font-weight: 720;
+  line-height: 1.04;
+  letter-spacing: -.058em;
+  color: #fafbff;
+}
+.intro h1 span {
+  background: linear-gradient(104deg,#88e1ff 0%, #5faaff 35%, #427dff 70%, #556eff 99%);
+  background-clip: text;
+  color: transparent;
+  padding-inline: .04em;
+}
+.coming { display: block; position: absolute; width: 100%; margin-top: 18px; font-size: 13px; letter-spacing: -.01em; color: #aab9d7 }
+.intro p { width: min(558px, 86%); margin: 25px auto 0; font-size: 19px; line-height: 1.55; color: #b6bed1; font-weight: 410; letter-spacing: -.018em; text-wrap: balance }
+.hero-actions { margin-top: 32px; display: flex; gap: 16px; justify-content: center }
+#watch svg { width: 16px }
+.brands { text-align: center; padding: 80px 0 90px; border-bottom: 1px solid var(--line) }
+.brands p, .fineprint { color: var(--muted); font-size: 14px; letter-spacing: -.01em; line-height: 1.6 }
+.brands div { display: flex; align-items: center; justify-content: space-evenly; gap: 24px; margin: 38px auto 0; max-width: 1030px }
+.brands img { width: 12%; max-height: 39px; object-fit: contain; filter: grayscale(1) brightness(1.7); opacity: .76 }
+.brands img:first-child { filter: brightness(0) invert(1); width: 10% }
+.brands img:is(:nth-child(2),:nth-child(5),:nth-child(6)) { filter: grayscale(1) brightness(3.2) }
+.brands img:nth-child(3), .brands img:nth-child(5) { width: 14% }
+.brands img:nth-child(4) { width: 5% }
+.details section { padding: 104px 0; text-align: center }
+.details section + section { border-top: 1px solid var(--line) }
+.details h2, dialog h2 { font-size: clamp(38px, 4vw, 54px); font-weight: 655; letter-spacing: -.062em; line-height: 1.1 }
+.details h3 { font-size: 22px; font-weight: 600; letter-spacing: -.04em }
+.details p, dialog p, dialog ol { color: var(--muted); font-size: 16px; letter-spacing: -.012em; line-height: 1.7 }
+.steps ol { padding: 0; margin: 54px 0 36px; display: grid; grid-template-columns: repeat(3,1fr); gap: 6%; list-style: none }
+.step-icon { display: inline-grid; place-items: center; background: linear-gradient(135deg,#203f7888,#0b1936); border: 1px solid #85aaff3b; box-shadow: inset 0 1px #fff1; width: 62px; height: 62px; color: #8dbaff; border-radius: 18px; margin-bottom: 24px }
+.steps li { position: relative }
+.steps li:not(:last-child)::after { content:''; position: absolute; left: 75%; top: 31px; border-top: 1px dashed #4163a7aa; width: 69% }
+.steps p { margin: 14px auto 0; max-width: 34ch }
+.text-link { display: inline-flex; gap: 6px; align-items: center; color: var(--link); font-size: 15px; font-weight: 500; letter-spacing: -.015em }
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px }
+.plans { background: radial-gradient(ellipse at center, #11285c42,transparent 70%) }
+.plans h2+p { margin: 16px 0 40px; font-size: 18px }
+.offers { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; max-width: 838px; margin: auto; text-align: left }
+.offers article { background: linear-gradient(160deg,#161c29,#0c101a); border-radius: 24px; border: 1px solid #ffffff24; padding: 36px; box-shadow: inset 0 1px #fff1 }
+.offers .pro { background: radial-gradient(ellipse at 98% -10%,#2555ae8a,transparent 60%),linear-gradient(160deg,#122345,#0a1225); border-color: #467eeeaa }
+.offers h3 { display: flex; align-items: center; gap: 10px }
+.pro h3 svg, dialog>svg { color: #87bbff }
+.offers .price { color: white; font-size: 46px; font-weight: 640; letter-spacing: -.06em; line-height: 1.2; margin-top: 24px }
+.price span { color: #a4afc6; font-size: 14px; font-weight: 420; letter-spacing: -.018em }
+.offers ul { border-top: 1px solid var(--line); margin: 26px 0 32px; list-style: none; padding: 24px 0 0; display: grid; gap: 15px }
+.offers li { display: flex; align-items: center; gap: 11px; font-size: 15px; color: #d3dbed; letter-spacing: -.02em }
+.offers li svg { width: 17px; height: 17px; color: var(--link) }
+.offers .button { width: 100%; font-size: 15px; min-height: 50px }
+.plans .fineprint { font-size: 14px; margin-top: 24px }
+.fineprint a { color: var(--link); display: inline-block; margin-left: 4px }
+.fineprint a:hover { text-decoration: underline; text-underline-offset: 3px }
+.details .faq { display: grid; grid-template-columns: 35% 1fr; gap: 5%; text-align: left }
+.faq h2 { margin: 13px 0 25px }
+.answers details { border-bottom: 1px solid var(--line) }
+summary { line-height: 1.45; display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; font-size: 18px; padding: 23px 0; font-weight: 550; letter-spacing: -.026em }
+summary::-webkit-details-marker { display:none }
+summary svg { transition: transform .24s; color: #9eb4de }
+summary:hover { color: #bdd9ff }
+details[open] svg, dialog form svg { transform: rotate(45deg) }
+.answers p { margin: -4px 0 24px }
+.answers .text-link { margin-top: 8px }
+body:has(dialog[open]) { overflow: hidden }
+dialog { width: min(92%,480px); padding: 34px; background: #101725; color: #f7f9ff; border: 1px solid #ffffff30; border-radius: 24px }
+dialog::backdrop { background: #03050be6; backdrop-filter: blur(7px) }
+dialog form button { position: absolute; right: 12px; top: 12px; padding: 8px }
+dialog h2 { font-size: 29px; margin: 16px 0 22px }
+dialog ol { padding-left: 20px; color: #e6ecfc }
+dialog li + li { margin-top: 8px }
+dialog p, dialog .text-link { font-size: 14px; margin-top: 16px }
+dialog .button { margin-top: 22px; width: 100% }
+@media(max-width: 980px) {
+  .intro { padding: 50px 0 65px }
+  .steps ol { gap: 4% }
+  .steps p { font-size: 15px }
+  .steps li:not(:last-child)::after { width: 64% }
+  .offers article { padding: 26px }
+  .details section { padding: 76px 0 }
+}
+@media(min-width: 761px) and (max-height: 835px) {
+  .intro { padding: 34px 0 64px }
+  .intro h1 { font-size: clamp(56px, 6vw, 78px) }
+  .intro p { margin-top: 20px; font-size: 18px }
+  .hero-actions { margin-top: 24px }
+  .coming { margin-top: 14px }
+}
+@media(max-width: 760px) {
+  .coming { font-size: 12px; margin-top: 12px }
+  .intro { padding: 49px 0 56px }
+  .intro h1 { font-size: clamp(30px, 9.8vw, 58px); letter-spacing: -.054em; line-height: 1.09 }
+  .intro p { font-size: 16px; max-width: 425px; margin-top: 20px }
+  .hero-actions { margin-top: 26px; gap: 10px }
+  .hero-actions .button { font-size: 14px; min-height: 48px; padding: 0 18px; gap: 8px }
+  .hero-actions .install svg { width: 20px }
+  .brands { padding: 54px 0 60px }
+  .brands div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: center; justify-items: center; max-width: 520px }
+  .brands div img:nth-child(n) { width: 86%; max-height: 29px }
+  .details section { padding: 64px 0 }
+  .steps ol, .offers, .details .faq { grid-template-columns: 1fr; gap: 20px }
+  .steps ol { gap: 42px; margin-top: 38px }
+  .steps li:after { display: none }
+  .step-icon { margin-bottom: 16px }
+  .steps p { margin-top: 8px }
+  .offers { max-width: 410px; margin-inline: auto }
+  .plans h2+p { font-size: 16px; max-width: 28ch; margin-inline: auto }
+  .faq h2 { margin: 0 0 12px }
+  .details .faq { width: 96%; margin: auto }
+  summary { font-size: 16px }
+  .answers p { font-size: 15px }
+}
+@media(max-width: 455px) {
+  .hero-actions { flex-direction: column; align-items: center; gap: 13px }
+  .hero-actions .button { min-width: 225px; font-size: 15px }
+  .hero-actions #watch { min-height: 38px; background: none; box-shadow: none; border: 0; font-weight: 480; color: #dee6fa; font-size: 14px }
+  #watch svg { width: 13px }
+  .intro { padding-bottom: 34px }
+  .intro:has(.coming) { padding-bottom: 52px }
+  .coming { margin-top: 6px; font-size: 11px }
+  .intro p { text-wrap: pretty; width: 91%; max-width: 350px }
+  .offers li { font-size: 14px }
+}

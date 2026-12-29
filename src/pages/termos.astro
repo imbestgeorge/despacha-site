@@ -1,0 +1,75 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Contact from '../components/Contact.astro';
+const sections = {
+  servico: 'O serviço',
+  conta: 'Conta e requisitos',
+  candidaturas: 'Preparar candidaturas',
+  utilizacao: 'Utilização responsável',
+  creditos: 'Créditos gratuitos',
+  compra: 'Compra do Despacha Pro',
+  reembolsos: 'Resolução e reembolsos',
+  disponibilidade: 'Disponibilidade e garantias',
+  cessacao: 'Cessação e alterações',
+  apoio: 'Apoio e litígios'
+};
+---
+<Legal sections={sections} title="Termos de Serviço"
+  description="O Despacha ajuda a preparar candidaturas a emprego no Chrome. O utilizador escolhe os dados, verifica as respostas e decide se envia a candidatura.">
+  <Fragment slot="servico">
+    <p>Estes termos regulam o uso do site, da extensão Despacha e dos serviços de conta e pagamento associados. O prestador do serviço é o Despacha, com apoio através de <Contact/>. Consulte as condições antes de utilizar a extensão e de adquirir o plano Pro.</p>
+    <p>O Despacha permite criar um perfil reutilizável, preencher campos compatíveis e preparar rascunhos no Gmail. As entidades empregadoras e plataformas de recrutamento gerem as ofertas, recebem as candidaturas e tomam as decisões de contratação. A referência a marcas de terceiros identifica exemplos de utilização e não implica uma parceria.</p>
+  </Fragment>
+  <Fragment slot="conta">
+    <ul>
+      <li>Use o Google Chrome para computador, versão 132 ou posterior, e permita o acesso da extensão às páginas HTTPS onde a pretende utilizar. As páginas internas ou protegidas do Chrome podem estar indisponíveis.</li>
+      <li>Inicie sessão com uma conta Google sua. A autenticação, o preenchimento, a preparação de emails e as compras requerem ligação à Internet. Só precisa de autorizar o Gmail se quiser criar rascunhos.</li>
+      <li>Proteja o acesso ao dispositivo e à conta. Se partilhar o computador, use perfis do Chrome separados. O plano acompanha a conta Despacha. Os documentos e respostas ficam no dispositivo onde os guardou.</li>
+    </ul>
+    <p>Consulte a <a href="/privacidade/">Política de Privacidade</a> para conhecer as permissões, os dados utilizados e as opções de eliminação.</p>
+  </Fragment>
+  <Fragment slot="candidaturas">
+    <h3>Perfil e CV</h3>
+    <p>Introduza dados exatos e mantenha-os atualizados. A importação de ficheiros PDF, DOCX ou TXT até 5 MB pode interpretar mal nomes, datas, experiências ou qualificações. Nos PDF, apenas são analisadas as primeiras oito páginas. Confirme e corrija os dados antes de guardar. O mesmo CV guardado pode ser usado em várias candidaturas.</p>
+    <h3>Preenchimento de formulários</h3>
+    <p>Ao escolher «Preencher Dados», pede ao Despacha que utilize os dados correspondentes aos campos reconhecidos na página atual. O preenchimento pode substituir respostas ou ficheiros existentes, adicionar e guardar registos, alterar preferências ou guardar um perfil no portal. Alguns sites recebem os ficheiros assim que são anexados. Confirme o site e os documentos antes de iniciar a ação.</p>
+    <p>Se ativar a aceitação automática de termos e privacidade, o portal pode incluir outras escolhas na mesma autorização, como decisões automatizadas, inclusão em bolsas de candidatos e contactos futuros. Isto pode ocorrer mesmo que tenha desativado a opção de ofertas. Também há portais em que preencher localizações ou guardar o perfil pode ativar notificações. Consulte os <a href="/privacidade/#sites">efeitos específicos por portal</a> e verifique as seleções no próprio site.</p>
+    <h3>Email</h3>
+    <p>Em ofertas com um único destinatário identificado, «Preparar Email» cria um rascunho na conta Gmail autorizada, com a mensagem e o CV. Alguns sites exigem que revele primeiro o endereço. Verifique a identidade do destinatário, o texto e o anexo. Se o editor não abrir, consulte os rascunhos antes de repetir a ação.</p>
+    <p><strong>A revisão e o envio final são seus.</strong> O Despacha não submete candidaturas nem envia mensagens de candidatura. Um preenchimento ou rascunho concluído não confirma o envio, a receção ou a aceitação de uma candidatura.</p>
+  </Fragment>
+  <Fragment slot="utilizacao">
+    <p>Utilize o Despacha para preparar as suas candidaturas, respeitando a lei, as condições dos sites que visita e os direitos de terceiros. Use apenas dados e documentos que tenha o direito de partilhar.</p>
+    <p>Não utilize o serviço para se fazer passar por outra pessoa, enviar comunicações abusivas, contornar controlos de acesso, manipular créditos ou pagamentos, aceder a contas alheias ou interferir com o funcionamento do serviço.</p>
+    <p>O utilizador mantém os seus direitos sobre o CV, os textos e os restantes documentos. A utilização da extensão não transfere os direitos de propriedade intelectual sobre o Despacha, as marcas ou os componentes de terceiros. Continuam a aplicar-se as licenças desses componentes.</p>
+  </Fragment>
+  <Fragment slot="creditos">
+    <p>Cada conta gratuita recebe <strong>10 créditos uma única vez</strong>, sem renovação diária. Um preenchimento concluído custa um crédito. Preparar um rascunho custa outro, mesmo que o descarte no Gmail. Um novo preenchimento noutra etapa do mesmo formulário conta como uma nova ação.</p>
+    <p>Uma operação pendente pode reservar um crédito durante até dez minutos. Uma tentativa falhada liberta a reserva. Repetir a confirmação técnica da mesma operação não cria uma nova cobrança. Se o saldo parecer incorreto, contacte o apoio.</p>
+  </Fragment>
+  <Fragment slot="compra">
+    <p>O Despacha Pro oferece <strong>créditos ilimitados por um pagamento único de 2,99 €</strong>, com os impostos aplicáveis incluídos no preço apresentado. O acesso é vitalício para a conta que efetua a compra. Não há subscrição, mensalidade ou renovação automática.</p>
+    <p>Na extensão, confirme a conta, abra «O meu plano» e escolha «Ativar Pro por 2,99 €». O Stripe abre a página de pagamento num novo separador. Verifique os dados, o valor total e as condições antes de confirmar. Os meios de pagamento disponíveis são apresentados no checkout.</p>
+    <p>A ativação ocorre após a confirmação do pagamento pelo Stripe. Volte à extensão e confirme que consta «Utilizador Pro». Se o pagamento tiver sido debitado e o plano não aparecer, contacte-nos com a data e a referência da compra antes de tentar novamente. Nunca partilhe dados completos do cartão.</p>
+  </Fragment>
+  <Fragment slot="reembolsos">
+    <p>Em Portugal, nos contratos celebrados à distância, o consumidor dispõe, em regra, de <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-73222992-208203239">14 dias a contar da celebração do contrato</a> para exercer o direito de livre resolução, sem indicar motivo. Aplicam-se as condições e exceções do <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-73222992">Decreto-Lei n.º 24/2014</a>. A ativação imediata, por si só, não implica a perda desse direito.</p>
+    <p>Para exercer o direito, envie uma declaração inequívoca através de <Contact subject="Livre resolução Despacha Pro"/> antes de terminar o prazo. Pode escrever «Pretendo exercer o direito de livre resolução da compra do Despacha Pro» e indicar o seu nome, a conta, a data e a referência da compra. Pode também usar o modelo legal de resolução.</p>
+    <p>Se tiver pedido expressamente o início da prestação durante esse prazo, pode ser devido um valor proporcional ao serviço já prestado, nas condições legais. A perda do direito por execução integral do serviço exige os pressupostos legais, incluindo consentimento expresso prévio e reconhecimento dessa perda.</p>
+    <p>Em caso de livre resolução válida, o <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-73222992-208203240">reembolso devido</a> será efetuado no prazo de 14 dias após a comunicação, pelo meio de pagamento original, salvo acordo expresso diferente e sem custos para o consumidor. A resolução da compra põe fim ao acesso Pro dessa compra.</p>
+    <p>Contacte-nos também em caso de cobrança duplicada, falta de ativação ou serviço defeituoso. O prazo de livre resolução não limita os direitos legais por falta de conformidade.</p>
+  </Fragment>
+  <Fragment slot="disponibilidade">
+    <p>Os formulários mudam e o reconhecimento é aproximado. Campos personalizados, páginas incorporadas, verificações de segurança e processos com várias etapas podem exigir ação manual. O funcionamento depende também do Chrome, dos serviços Google, da infraestrutura de conta e dos sites de terceiros. O Despacha não garante uma resposta do empregador, entrevista ou emprego.</p>
+    <p>Em caso de falta de fornecimento ou de conformidade do serviço digital, pode ter direito à reposição da conformidade, redução do preço ou resolução do contrato, nas condições do <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/84-2021-172938301">Decreto-Lei n.º 84/2021</a>. Estes termos não limitam garantias legais, deveres de atualização ou responsabilidades que a lei não permita excluir.</p>
+  </Fragment>
+  <Fragment slot="cessacao">
+    <p>Pode deixar de usar a extensão, terminar sessão, retirar as autorizações da Google ou desinstalar o Despacha. Terminar sessão não apaga o perfil local. A desinstalação pode eliminar todos os perfis e documentos locais, sem cancelar a compra nem apagar a conta no servidor. Guarde os ficheiros originais.</p>
+    <p>Para pedir a eliminação da conta, siga as <a href="/privacidade/#conservacao">instruções de eliminação</a>. A eliminação pode impedir o acesso ao plano associado. Confirme primeiro com o apoio as consequências para a sua compra.</p>
+    <p>Eventuais alterações destes termos serão publicadas aqui, com a data de atualização. As alterações relevantes serão comunicadas nos termos legais e respeitarão os direitos adquiridos, incluindo os direitos de resolução aplicáveis.</p>
+  </Fragment>
+  <Fragment slot="apoio">
+    <p>Para obter apoio, comunicar um problema ou apresentar uma reclamação, utilize <Contact/>. Descreva o problema sem incluir palavras-passe, documentos pessoais ou dados bancários.</p>
+    <p>São respeitadas as normas imperativas de proteção do consumidor aplicáveis no país da sua residência habitual. Em Portugal, pode consultar os <a href="https://dgpj.justica.gov.pt/Resolucao-Litigios/Arbitragem/Centros-de-Arbitragem-apoiados">centros de arbitragem de conflitos de consumo</a> e recorrer à entidade competente, sem prejuízo do recurso aos tribunais competentes.</p>
+  </Fragment>
+</Legal>

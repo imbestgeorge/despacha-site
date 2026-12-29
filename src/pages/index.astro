@@ -1,0 +1,123 @@
+---
+import { Play, UserRound, MousePointerClick, Send, Check, Plus, Crown, ArrowUpRight, ArrowRight } from '@lucide/astro';
+import Site from '../layouts/Site.astro';
+import Install from '../components/Install.astro';
+import Sky from '../components/Sky.astro';
+import Preview from '../components/Preview.astro';
+import { contactUrl, storeReady } from '../site';
+import '../styles/home.css';
+
+const brands = [
+  ['03-indeed', 'Indeed'], ['08-worten', 'Worten'], ['10-primark', 'Primark'],
+  ['07-lidl', 'Lidl'], ['12-decathlon', 'Decathlon'], ['04-continente', 'Continente'],
+];
+const steps = [
+  { icon: UserRound, title: 'Crie o seu perfil', body: 'Inicie sessão com a sua conta Google. Importe o seu CV ou preencha o perfil à mão. Confirme e guarde os dados no Chrome.' },
+  { icon: MousePointerClick, title: 'Abra uma oferta', body: 'Clique no ícone do Despacha. Escolha «Preencher Dados» num formulário ou «Preparar Email» numa oferta com endereço de email.' },
+  { icon: Send, title: 'Reveja e envie', body: 'Confirme as respostas e os anexos no site da empresa ou edite o rascunho no Gmail. O envio final fica sempre a seu cargo.' },
+];
+const questions = [
+  ['Onde posso usar o Despacha?', 'No Google Chrome para computador, a partir da versão 132. A extensão reconhece campos em português e inglês em sites como Indeed, SmartRecruiters, SAPO Emprego e Net-Empregos. A compatibilidade varia por página. Alguns campos e passos podem exigir preenchimento manual.'],
+  ['Como importo o meu CV?', 'Abra «Perfil» e selecione «CV». Escolha um ficheiro PDF, DOCX ou TXT até 5 MB. O Despacha lê o documento no dispositivo e, no caso de um PDF, analisa as primeiras oito páginas. Confirme os dados antes de guardar. Pode também preencher o perfil à mão.'],
+  ['O Despacha envia a candidatura por mim?', 'Não. A extensão pode preencher campos, guardar secções e anexar documentos. Alguns sites recebem os dados e ficheiros de imediato. Reveja as respostas e os consentimentos antes de submeter a candidatura ou enviar a mensagem no Gmail.'],
+  ['Preciso de dar acesso ao Gmail?', 'Só se quiser preparar emails. A sessão Google é necessária para usar a extensão. Ao escolher «Preparar Email», autoriza a criação de um rascunho no Gmail com a mensagem e o CV. No Net-Empregos, clique primeiro em «Mostrar Email» para revelar o endereço.'],
+  ['Como funcionam os créditos?', 'Cada preenchimento concluído ou rascunho criado usa um crédito, mesmo que não envie a candidatura. Os 10 créditos gratuitos são atribuídos uma única vez. Uma tentativa falhada liberta a reserva. O plano Pro elimina o limite de créditos.'],
+  ['Onde ficam guardados os meus dados?', 'O perfil e os documentos ficam guardados localmente no Chrome. O serviço guarda identificadores da conta, sessões, plano, registos de utilização e referências de pagamento. Os dados preenchidos passam para o site escolhido e os rascunhos são enviados diretamente para o Gmail.'],
+];
+---
+<Site title="Despacha — Candidaturas a emprego no Chrome" description="Preencha formulários de emprego e prepare rascunhos no Gmail com o seu CV. Experimente o Despacha para Chrome com 10 créditos gratuitos.">
+  <div class="showcase">
+    <div class="intro">
+      <Sky/>
+      <h1>Menos cliques.<br/><span>Mais candidaturas.</span></h1>
+      <p>O Despacha preenche formulários de emprego e prepara emails no Gmail com o seu CV. Reveja e envie.</p>
+      <div class="hero-actions">
+        <Install/>
+        <a id="watch" class="button" href="#demonstracao"><Play size={18} fill="currentColor"/>Ver demonstração</a>
+      </div>
+      {!storeReady && <small class="coming">Em breve na Chrome Web Store</small>}
+    </div>
+    <Preview/>
+  </div>
+  <div class="brands wrap">
+    <p>Compatível com candidaturas em sites como</p>
+    <div>{brands.map(([file, label]) => <img src={'/brands/' + file + '.png'} alt={label} loading="lazy"/>)}</div>
+  </div>
+  <div class="details wrap">
+    <section id="como-funciona" class="steps">
+      <h2>Como funciona</h2>
+      <ol>
+        {steps.map(({icon: Icon, title, body},i) =>
+          <li>
+            <div class="step-icon"><Icon size={28}/></div>
+            <h3>{i+1}. {title}</h3>
+            <p>{body}</p>
+          </li>)}
+      </ol>
+      <a class="text-link" href="/privacidade/#permissoes">Conheça as permissões da extensão <ArrowRight size={17}/></a>
+    </section>
+    <section id="planos" class="plans">
+      <h2>Planos</h2>
+      <p>Comece com 10 créditos gratuitos. Sem mensalidades.</p>
+      <div class="offers">
+        <article>
+          <h3>Gratuito</h3>
+          <p class="price">0 € <span>para começar</span></p>
+          <ul>
+            <li><Check/>10 créditos, atribuídos uma vez</li>
+            <li><Check/>Preenchimento de formulários</li>
+            <li><Check/>Rascunhos no Gmail com o seu CV</li>
+          </ul>
+          <Install/>
+        </article>
+        <article class="pro">
+          <h3><Crown size={22}/> Despacha Pro</h3>
+          <p class="price">2,99 € <span>pagamento único</span></p>
+          <ul>
+            <li><Check/>Créditos ilimitados</li>
+            <li><Check/>Todas as funções do plano gratuito</li>
+            <li><Check/>Acesso vitalício na mesma conta</li>
+          </ul>
+          <button type="button" class="button" id="upgrade">Como ativar o Pro <ArrowRight size={18}/></button>
+        </article>
+      </div>
+      <p class="fineprint">Cada preenchimento ou rascunho concluído utiliza um crédito. <a href="/termos/#compra">Condições de compra</a></p>
+    </section>
+    <section id="perguntas" class="faq">
+      <div>
+        <h2>Perguntas frequentes</h2>
+        <a href={contactUrl} class="text-link">Contacte-nos <ArrowUpRight size={17}/></a>
+      </div>
+      <div class="answers">
+        {questions.map(([question, answer], i) =>
+          <details>
+            <summary>{question}<Plus size={21}/></summary>
+            <p>{answer} {i===questions.length-1 && <a class="text-link" href="/privacidade/">Ver Política de Privacidade</a>}</p>
+          </details>)}
+      </div>
+    </section>
+  </div>
+  <dialog id="pro-info" aria-labelledby="pro-heading">
+    <form method="dialog"><button aria-label="Fechar"><Plus size={24}/></button></form>
+    <Crown size={32}/>
+    <h2 id="pro-heading">Ativar o Despacha Pro</h2>
+    <ol>
+      <li>Abra o Despacha no Chrome e inicie sessão com a conta Google que pretende usar.</li>
+      <li>Clique na sua conta e escolha «Ativar Pro».</li>
+      <li>Selecione «Ativar Pro por 2,99 €» e conclua o pagamento único no Stripe.</li>
+    </ol>
+    <p>Após a confirmação do pagamento, volte ao painel. A sua conta passa a ter créditos ilimitados.</p>
+    <a class="text-link" href="/termos/#compra">Condições de compra e reembolso <ArrowRight size={16}/></a>
+    {!storeReady && <p>A instalação estará disponível quando o Despacha for publicado na Chrome Web Store.</p>}
+    <Install compact/>
+  </dialog>
+  <script>
+    const info = document.querySelector<HTMLDialogElement>('#pro-info')!;
+    document.querySelector('#upgrade')!.addEventListener('click', () => info.showModal());
+    info.addEventListener('click', event => {
+      if (event.target !== info) return;
+      const rect = info.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) info.close();
+    });
+  </script>
+</Site>
