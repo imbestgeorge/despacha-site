@@ -1,6 +1,7 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import Contact from '../components/Contact.astro';
+import { proPrice } from '../site';
 const sections = {
   servico: 'O serviço',
   conta: 'Conta e requisitos',
@@ -48,8 +49,8 @@ const sections = {
     <p>Uma operação pendente pode reservar um crédito durante até dez minutos. Uma tentativa falhada liberta a reserva. Repetir a confirmação técnica da mesma operação não cria uma nova cobrança. Se o saldo parecer incorreto, contacte o apoio.</p>
   </Fragment>
   <Fragment slot="compra">
-    <p>O Despacha Pro oferece <strong>créditos ilimitados por um pagamento único de 2,99 €</strong>, com os impostos aplicáveis incluídos no preço apresentado. O acesso é vitalício para a conta que efetua a compra. Não há subscrição, mensalidade ou renovação automática.</p>
-    <p>Na extensão, confirme a conta, abra «O meu plano» e escolha «Ativar Pro por 2,99 €». O Stripe abre a página de pagamento num novo separador. Verifique os dados, o valor total e as condições antes de confirmar. Os meios de pagamento disponíveis são apresentados no checkout.</p>
+    <p>O Despacha Pro oferece <strong>créditos ilimitados por um pagamento único de {proPrice}</strong>, com os impostos aplicáveis incluídos no preço apresentado. O acesso é vitalício para a conta que efetua a compra. Não há subscrição, mensalidade ou renovação automática.</p>
+    <p>Na extensão, confirme a conta, abra «O meu plano» e escolha «Ativar Pro por {proPrice}». O Stripe abre a página de pagamento num novo separador. Verifique os dados, o valor total e as condições antes de confirmar. Os meios de pagamento disponíveis são apresentados no checkout.</p>
     <p>A ativação ocorre após a confirmação do pagamento pelo Stripe. Volte à extensão e confirme que consta «Utilizador Pro». Se o pagamento tiver sido debitado e o plano não aparecer, contacte-nos com a data e a referência da compra antes de tentar novamente. Nunca partilhe dados completos do cartão.</p>
   </Fragment>
   <Fragment slot="reembolsos">

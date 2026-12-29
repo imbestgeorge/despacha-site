@@ -39,6 +39,15 @@ test('install links share one store destination and the right publication state'
   else assert.match(links[0], /\/detail\/[a-p]{32}$/);
 });
 
+test('the Pro plan, activation instructions and purchase terms show the same price', () => {
+  const price = '3,65 €';
+  assert.ok(pages.get('/').includes(`class="price">${price}`));
+  assert.ok(pages.get('/termos/').includes(`pagamento único de ${price}`));
+  for (const route of ['/', '/termos/']) {
+    assert.ok(pages.get(route).includes(`Ativar Pro por ${price}`), route);
+  }
+});
+
 test('the legal pages cover permissions, account access and sale terms', () => {
   const privacy = pages.get('/privacidade/');
   for (const scope of ['scripting','identity','unlimitedStorage','storage','https://*/*','openid','email','profile','gmail.compose']) {
@@ -47,7 +56,7 @@ test('the legal pages cover permissions, account access and sale terms', () => {
   for (const subject of ['Supabase','Stripe','Vercel','Limited Use','Para eliminar a conta no servidor']) {
     assert.ok(privacy.includes(subject), subject);
   }
-  for (const subject of ['10 créditos', '2,99 €', '14 dias','reembolso']) {
+  for (const subject of ['10 créditos', '14 dias', 'reembolso']) {
     assert.ok(pages.get('/termos/').includes(subject), subject);
   }
 });

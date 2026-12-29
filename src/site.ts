@@ -7,6 +7,7 @@ export const storeUrl = id
   ? `https://chromewebstore.google.com/detail/${id}`
   : 'https://chromewebstore.google.com/search/Despacha?hl=pt-PT';
 export const storeReady = Boolean(id);
+export const proPrice = '3,65 €';
 export const contact = import.meta.env.PUBLIC_SUPPORT_EMAIL?.trim();
 if (contact && !/^[^\s@?#&]+@[^\s@?#&]+\.[^\s@?#&]+$/.test(contact)) {
   throw new Error('PUBLIC_SUPPORT_EMAIL must be a single email address.');
